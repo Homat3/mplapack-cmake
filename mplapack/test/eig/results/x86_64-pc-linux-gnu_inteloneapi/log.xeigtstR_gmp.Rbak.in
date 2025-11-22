@@ -1,0 +1,13 @@
+ .. test output of Rgebak .. 
+ value of largest test error             = +1.4605532786885244e+00
+ example number where info is not zero   =    0
+ example number having largest error     =    7
+ number of examples where info is not 0  =    0
+ total number of examples tested         =    7
+
+
+ End of tests
+ Total time used =         0.00 seconds
+
+0.05user 0.02system 0:00.13elapsed 53%CPU (0avgtext+0avgdata 81952maxresident)k
+11008inputs+8outputs (67major+17913minor)pagefaults 0swaps

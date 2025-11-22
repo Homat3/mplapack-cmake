@@ -1,0 +1,19 @@
+ Tests of the Nonsymmetric eigenproblem condition estimation routines
+ Rlaln2, Rlasy2, Rlanv2, Rlaexc, Rtrsyl, Rtrexc, Rtrsna, Rtrsen, Rlaqtr, Rtgexc
+
+ Relative machine precision (EPS) = 9.8607613152626399e-32
+ Safe minimum (SFMIN)             = 2.0041683600089728e-292
+
+ Routines pass computational tests if test ratio is less than2.0000000000000000e+01
+
+
+ REC routines passed the tests of the error exits ( 35 tests done)
+ Error in Rlasy2: RMAX =5.7916661874620552e+12
+ LMAX =   127569 NINFO=   56772 KNT=  135000
+
+
+ End of tests
+ Total time used =         1.00 seconds
+
+1.50user 0.00system 0:01.51elapsed 99%CPU (0avgtext+0avgdata 19828maxresident)k
+0inputs+8outputs (0major+2794minor)pagefaults 0swaps

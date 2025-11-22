@@ -1,0 +1,1083 @@
+ Tests of the Singular Value Decomposition routines
+ Tests of the Multiple precision version of LAPACK MPLAPACK VERSION 2.0.0
+ Based on original LAPACK VERSION 3.9.1
+
+The following parameter values will be used:
+    M:         0     0     0     1     1     1     2     2     3     3
+               3    10    10    16    16    30    30    40    40
+    N:         0     1     3     0     1     2     0     1     0     1
+               3    10    16    10    16    30    40    30    40
+    NB:        1     3     3     3    20
+    NBMIN:     2     2     2     2     2
+    NX:        1     0     5     9     1
+    NS:        2     0     2     2     2
+ 
+ Relative machine underflow is taken to be+3.3621031431120935e-4932
+ Relative machine overflow  is taken to be+1.1897314953572318e+4932
+ Relative machine precision is taken to be+1.9259299443872359e-34
+
+ Routines pass computational tests if test ratio is less than+5.0000000000000000e+01
+
+ ZBD routines passed the tests of the error exits ( 35 tests done)
+ Cgesvd passed the tests of the error exits (  8 tests done)
+ Cgesdd passed the tests of the error exits (  6 tests done)
+ Cgejsv passed the tests of the error exits ( 11 tests done)
+ Cgesvdx passed the tests of the error exits ( 12 tests done)
+ Cgesvdq passed the tests of the error exits ( 11 tests done)
+
+
+ SVD:  NB =   1, NBMIN =   2, NX =   1, NRHS =   2
+
+ All tests for CBD routines passed the threshold (   4085 tests run)
+ SVD -- Complex Singular Value Decomposition Driver 
+ Matrix types (see Cdrvbd for details):
+
+ 1 = Zero matrix
+ 2 = Identity matrix
+ 3 = Evenly spaced singular values near 1
+ 4 = Evenly spaced singular values near underflow
+ 5 = Evenly spaced singular values near overflow
+
+ Tests performed: ( A is dense, U and V are unitary,
+                    S is an array, and Upartial, VTpartial, and
+                    Spartial are partially computed U, VT and S),
+
+ Tests performed with Test Threshold = +5.0000000000000000e+01
+ Cgesvd: 
+ 1 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+ 2 = | I - U**T U | / ( M ulp ) 
+ 3 = | I - VT VT**T | / ( N ulp ) 
+ 4 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ 5 = | U - Upartial | / ( M ulp )
+ 6 = | VT - VTpartial | / ( N ulp )
+ 7 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesdd: 
+ 8 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+ 9 = | I - U**T U | / ( M ulp ) 
+10 = | I - VT VT**T | / ( N ulp ) 
+11 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+12 = | U - Upartial | / ( M ulp )
+13 = | VT - VTpartial | / ( N ulp )
+14 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesvj: 
+
+15 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+16 = | I - U**T U | / ( M ulp ) 
+17 = | I - VT VT**T | / ( N ulp ) 
+18 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ ZGESJV: 
+
+19 = | A - U diag(S) VT | / ( |A| max(M,N) ulp )
+20 = | I - U**T U | / ( M ulp ) 
+21 = | I - VT VT**T | / ( N ulp ) 
+22 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ Cgesvdx(V,V,A): 
+23 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+24 = | I - U**T U | / ( M ulp ) 
+25 = | I - VT VT**T | / ( N ulp ) 
+26 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+27 = | U - Upartial | / ( M ulp )
+28 = | VT - VTpartial | / ( N ulp )
+29 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesvdx(V,V,I): 
+30 = | U**T A VT**T - diag(S) | / ( |A| max(M,N) ulp )
+31 = | I - U**T U | / ( M ulp ) 
+32 = | I - VT VT**T | / ( N ulp ) 
+ Cgesvdx(V,V,V) 
+33 = | U**T A VT**T - diag(S) | / ( |A| max(M,N) ulp )
+34 = | I - U**T U | / ( M ulp ) 
+35 = | I - VT VT**T | / ( N ulp )  Cgesvdq(H,N,N,A,A
+36 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+37 = | I - U**T U | / ( M ulp ) 
+38 = | I - VT VT**T | / ( N ulp ) 
+39 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+
+
+ M=    3, N=    3, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.7419758156454491e+32
+ M=    3, N=    3, type 3, IWS=1, seed=   0,   0,   0,   1, test(20)=+1.7553289695604880e+32
+ M=    3, N=    3, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.7419758156454491e+32
+ M=    3, N=    3, type 3, IWS=2, seed=   0,   0,   0,   1, test(20)=+1.7553289695604880e+32
+ M=    3, N=    3, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.7419758156454491e+32
+ M=    3, N=    3, type 3, IWS=3, seed=   0,   0,   0,   1, test(20)=+1.7553289695604880e+32
+ M=    3, N=    3, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.7419758156454491e+32
+ M=    3, N=    3, type 3, IWS=4, seed=   0,   0,   0,   1, test(20)=+1.7553289695604880e+32
+ M=    3, N=    3, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.5287690442624288e+32
+ M=    3, N=    3, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.5287690442624288e+32
+ M=    3, N=    3, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.5287690442624288e+32
+ M=    3, N=    3, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.5287690442624288e+32
+ M=    3, N=    3, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+8.6280695691935768e+32
+ M=    3, N=    3, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.3380475494445487e+32
+ M=    3, N=    3, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+8.6280695691935768e+32
+ M=    3, N=    3, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.3380475494445487e+32
+ M=    3, N=    3, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+8.6280695691935768e+32
+ M=    3, N=    3, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.3380475494445487e+32
+ M=    3, N=    3, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+8.6280695691935768e+32
+ M=    3, N=    3, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.3380475494445487e+32
+ M=   10, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+6.9676719294393985e+32
+ M=   10, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.6340140696190823e+32
+ M=   10, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+6.9676719294393985e+32
+ M=   10, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.6340140696190823e+32
+ M=   10, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+6.9676719294393985e+32
+ M=   10, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.6340140696190823e+32
+ M=   10, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+6.9676719294393985e+32
+ M=   10, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.6340140696190823e+32
+ M=   10, N=   10, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4399876590717145e+32
+ M=   10, N=   10, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4399876590717145e+32
+ M=   10, N=   10, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4399876590717145e+32
+ M=   10, N=   10, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4399876590717145e+32
+ M=   10, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+6.7615555062350520e+32
+ M=   10, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.7946174411310043e+32
+ M=   10, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+6.7615555062350520e+32
+ M=   10, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.7946174411310043e+32
+ M=   10, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+6.7615555062350520e+32
+ M=   10, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.7946174411310043e+32
+ M=   10, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+6.7615555062350520e+32
+ M=   10, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.7946174411310043e+32
+ M=   16, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.2070421215022212e+32
+ M=   16, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.0730298179730622e+32
+ M=   16, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.2070421215022212e+32
+ M=   16, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.0730298179730622e+32
+ M=   16, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.2070421215022212e+32
+ M=   16, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.0730298179730622e+32
+ M=   16, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.2070421215022212e+32
+ M=   16, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.0730298179730622e+32
+ M=   16, N=   10, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4067168995249351e+32
+ M=   16, N=   10, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4067168995249351e+32
+ M=   16, N=   10, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4067168995249351e+32
+ M=   16, N=   10, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4067168995249351e+32
+ M=   16, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.0320242929668172e+32
+ M=   16, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.3522750974190445e+32
+ M=   16, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.0320242929668172e+32
+ M=   16, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.3522750974190445e+32
+ M=   16, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.0320242929668172e+32
+ M=   16, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.3522750974190445e+32
+ M=   16, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.0320242929668172e+32
+ M=   16, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.3522750974190445e+32
+ M=   16, N=   16, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+5.6665079132718961e+32
+ M=   16, N=   16, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.3823515840824525e+32
+ M=   16, N=   16, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+5.6665079132718961e+32
+ M=   16, N=   16, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.3823515840824525e+32
+ M=   16, N=   16, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+5.6665079132718961e+32
+ M=   16, N=   16, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.3823515840824525e+32
+ M=   16, N=   16, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+5.6665079132718961e+32
+ M=   16, N=   16, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.3823515840824525e+32
+ M=   16, N=   16, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.2639814786488576e+32
+ M=   16, N=   16, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.2639814786488576e+32
+ M=   16, N=   16, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.2639814786488576e+32
+ M=   16, N=   16, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.2639814786488576e+32
+ M=   16, N=   16, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+5.5355125356189861e+32
+ M=   16, N=   16, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.2036119198550218e+32
+ M=   16, N=   16, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+5.5355125356189861e+32
+ M=   16, N=   16, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.2036119198550218e+32
+ M=   16, N=   16, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+5.5355125356189861e+32
+ M=   16, N=   16, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.2036119198550218e+32
+ M=   16, N=   16, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+5.5355125356189861e+32
+ M=   16, N=   16, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.2036119198550218e+32
+ M=   30, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.5088248399291874e+32
+ M=   30, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.8293544586528024e+32
+ M=   30, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.5088248399291874e+32
+ M=   30, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.8293544586528024e+32
+ M=   30, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.5088248399291874e+32
+ M=   30, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.8293544586528024e+32
+ M=   30, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.5088248399291874e+32
+ M=   30, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.8293544586528024e+32
+ M=   30, N=   30, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7635826236302685e+32
+ M=   30, N=   30, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7635826236302685e+32
+ M=   30, N=   30, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7635826236302685e+32
+ M=   30, N=   30, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7635826236302685e+32
+ M=   30, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.4048592259341631e+32
+ M=   30, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.9404243236756139e+32
+ M=   30, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.4048592259341631e+32
+ M=   30, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.9404243236756139e+32
+ M=   30, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.4048592259341631e+32
+ M=   30, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.9404243236756139e+32
+ M=   30, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.4048592259341631e+32
+ M=   30, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.9404243236756139e+32
+ M=   40, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.1421938005720567e+32
+ M=   40, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.0012968372548530e+32
+ M=   40, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.1421938005720567e+32
+ M=   40, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.0012968372548530e+32
+ M=   40, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.1421938005720567e+32
+ M=   40, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.0012968372548530e+32
+ M=   40, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.1421938005720567e+32
+ M=   40, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.0012968372548530e+32
+ M=   40, N=   30, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.8410975518271295e+32
+ M=   40, N=   30, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.8410975518271295e+32
+ M=   40, N=   30, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.8410975518271295e+32
+ M=   40, N=   30, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.8410975518271295e+32
+ M=   40, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.1723465486958128e+32
+ M=   40, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7664548065331668e+32
+ M=   40, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.1723465486958128e+32
+ M=   40, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7664548065331668e+32
+ M=   40, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.1723465486958128e+32
+ M=   40, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7664548065331668e+32
+ M=   40, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.1723465486958128e+32
+ M=   40, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7664548065331668e+32
+ M=   40, N=   40, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.5843010945321232e+32
+ M=   40, N=   40, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.5968181232916392e+32
+ M=   40, N=   40, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.5843010945321232e+32
+ M=   40, N=   40, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.5968181232916392e+32
+ M=   40, N=   40, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.5843010945321232e+32
+ M=   40, N=   40, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.5968181232916392e+32
+ M=   40, N=   40, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.5843010945321232e+32
+ M=   40, N=   40, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.5968181232916392e+32
+ M=   40, N=   40, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.6707609153663522e+32
+ M=   40, N=   40, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.6707609153663522e+32
+ M=   40, N=   40, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.6707609153663522e+32
+ M=   40, N=   40, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.6707609153663522e+32
+ M=   40, N=   40, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.6283048311087651e+32
+ M=   40, N=   40, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.6814381785130908e+32
+ M=   40, N=   40, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.6283048311087651e+32
+ M=   40, N=   40, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.6814381785130908e+32
+ M=   40, N=   40, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.6283048311087651e+32
+ M=   40, N=   40, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.6814381785130908e+32
+ M=   40, N=   40, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.6283048311087651e+32
+ M=   40, N=   40, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.6814381785130908e+32
+ ZBD drivers:    140 out of  14340 tests failed to pass the threshold
+
+
+ SVD:  NB =   3, NBMIN =   2, NX =   0, NRHS =   0
+
+ All tests for CBD routines passed the threshold (   4085 tests run)
+ SVD -- Complex Singular Value Decomposition Driver 
+ Matrix types (see Cdrvbd for details):
+
+ 1 = Zero matrix
+ 2 = Identity matrix
+ 3 = Evenly spaced singular values near 1
+ 4 = Evenly spaced singular values near underflow
+ 5 = Evenly spaced singular values near overflow
+
+ Tests performed: ( A is dense, U and V are unitary,
+                    S is an array, and Upartial, VTpartial, and
+                    Spartial are partially computed U, VT and S),
+
+ Tests performed with Test Threshold = +5.0000000000000000e+01
+ Cgesvd: 
+ 1 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+ 2 = | I - U**T U | / ( M ulp ) 
+ 3 = | I - VT VT**T | / ( N ulp ) 
+ 4 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ 5 = | U - Upartial | / ( M ulp )
+ 6 = | VT - VTpartial | / ( N ulp )
+ 7 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesdd: 
+ 8 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+ 9 = | I - U**T U | / ( M ulp ) 
+10 = | I - VT VT**T | / ( N ulp ) 
+11 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+12 = | U - Upartial | / ( M ulp )
+13 = | VT - VTpartial | / ( N ulp )
+14 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesvj: 
+
+15 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+16 = | I - U**T U | / ( M ulp ) 
+17 = | I - VT VT**T | / ( N ulp ) 
+18 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ ZGESJV: 
+
+19 = | A - U diag(S) VT | / ( |A| max(M,N) ulp )
+20 = | I - U**T U | / ( M ulp ) 
+21 = | I - VT VT**T | / ( N ulp ) 
+22 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ Cgesvdx(V,V,A): 
+23 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+24 = | I - U**T U | / ( M ulp ) 
+25 = | I - VT VT**T | / ( N ulp ) 
+26 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+27 = | U - Upartial | / ( M ulp )
+28 = | VT - VTpartial | / ( N ulp )
+29 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesvdx(V,V,I): 
+30 = | U**T A VT**T - diag(S) | / ( |A| max(M,N) ulp )
+31 = | I - U**T U | / ( M ulp ) 
+32 = | I - VT VT**T | / ( N ulp ) 
+ Cgesvdx(V,V,V) 
+33 = | U**T A VT**T - diag(S) | / ( |A| max(M,N) ulp )
+34 = | I - U**T U | / ( M ulp ) 
+35 = | I - VT VT**T | / ( N ulp )  Cgesvdq(H,N,N,A,A
+36 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+37 = | I - U**T U | / ( M ulp ) 
+38 = | I - VT VT**T | / ( N ulp ) 
+39 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+
+
+ M=    3, N=    3, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+9.6371453303175510e+32
+ M=    3, N=    3, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+3.4262569396328894e+32
+ M=    3, N=    3, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+9.6371453303175510e+32
+ M=    3, N=    3, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+3.4262569396328894e+32
+ M=    3, N=    3, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+9.6371453303175510e+32
+ M=    3, N=    3, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+3.4262569396328894e+32
+ M=    3, N=    3, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+9.6371453303175510e+32
+ M=    3, N=    3, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+3.4262569396328894e+32
+ M=    3, N=    3, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.5745946037406044e+32
+ M=    3, N=    3, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.5745946037406044e+32
+ M=    3, N=    3, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.5745946037406044e+32
+ M=    3, N=    3, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.5745946037406044e+32
+ M=    3, N=    3, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+9.1210876314912026e+32
+ M=    3, N=    3, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.5486415820990729e+32
+ M=    3, N=    3, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+9.1210876314912026e+32
+ M=    3, N=    3, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.5486415820990729e+32
+ M=    3, N=    3, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+9.1210876314912026e+32
+ M=    3, N=    3, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.5486415820990729e+32
+ M=    3, N=    3, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+9.1210876314912026e+32
+ M=    3, N=    3, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.5486415820990729e+32
+ M=   10, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+7.0714794934163973e+32
+ M=   10, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.0864892876488295e+32
+ M=   10, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+7.0714794934163973e+32
+ M=   10, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.0864892876488295e+32
+ M=   10, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+7.0714794934163973e+32
+ M=   10, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.0864892876488295e+32
+ M=   10, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+7.0714794934163973e+32
+ M=   10, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.0864892876488295e+32
+ M=   10, N=   10, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.9043690172257880e+32
+ M=   10, N=   10, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.9043690172257880e+32
+ M=   10, N=   10, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.9043690172257880e+32
+ M=   10, N=   10, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.9043690172257880e+32
+ M=   10, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+6.9472953946027703e+32
+ M=   10, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.5369369298924464e+32
+ M=   10, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+6.9472953946027703e+32
+ M=   10, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.5369369298924464e+32
+ M=   10, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+6.9472953946027703e+32
+ M=   10, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.5369369298924464e+32
+ M=   10, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+6.9472953946027703e+32
+ M=   10, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.5369369298924464e+32
+ M=   16, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.3595105010228267e+32
+ M=   16, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4212879654942791e+32
+ M=   16, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.3595105010228267e+32
+ M=   16, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4212879654942791e+32
+ M=   16, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.3595105010228267e+32
+ M=   16, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4212879654942791e+32
+ M=   16, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.3595105010228267e+32
+ M=   16, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4212879654942791e+32
+ M=   16, N=   10, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.7394645499211736e+32
+ M=   16, N=   10, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.7394645499211736e+32
+ M=   16, N=   10, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.7394645499211736e+32
+ M=   16, N=   10, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.7394645499211736e+32
+ M=   16, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.1364098004940400e+32
+ M=   16, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.5249714284241921e+32
+ M=   16, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.1364098004940400e+32
+ M=   16, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.5249714284241921e+32
+ M=   16, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.1364098004940400e+32
+ M=   16, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.5249714284241921e+32
+ M=   16, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.1364098004940400e+32
+ M=   16, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.5249714284241921e+32
+ M=   16, N=   16, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+5.7425125654659677e+32
+ M=   16, N=   16, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.3971611708501377e+32
+ M=   16, N=   16, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+5.7425125654659677e+32
+ M=   16, N=   16, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.3971611708501377e+32
+ M=   16, N=   16, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+5.7425125654659677e+32
+ M=   16, N=   16, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.3971611708501377e+32
+ M=   16, N=   16, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+5.7425125654659677e+32
+ M=   16, N=   16, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.3971611708501377e+32
+ M=   16, N=   16, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.2111231481117369e+32
+ M=   16, N=   16, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.2111231481117369e+32
+ M=   16, N=   16, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.2111231481117369e+32
+ M=   16, N=   16, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.2111231481117369e+32
+ M=   16, N=   16, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+6.3755205623071328e+32
+ M=   16, N=   16, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.1313939742460824e+32
+ M=   16, N=   16, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+6.3755205623071328e+32
+ M=   16, N=   16, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.1313939742460824e+32
+ M=   16, N=   16, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+6.3755205623071328e+32
+ M=   16, N=   16, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.1313939742460824e+32
+ M=   16, N=   16, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+6.3755205623071328e+32
+ M=   16, N=   16, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.1313939742460824e+32
+ M=   30, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.1574691739838184e+32
+ M=   30, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.8962551090448238e+32
+ M=   30, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.1574691739838184e+32
+ M=   30, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.8962551090448238e+32
+ M=   30, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.1574691739838184e+32
+ M=   30, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.8962551090448238e+32
+ M=   30, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.1574691739838184e+32
+ M=   30, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.8962551090448238e+32
+ M=   30, N=   30, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.8234938236440475e+32
+ M=   30, N=   30, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.8234938236440475e+32
+ M=   30, N=   30, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.8234938236440475e+32
+ M=   30, N=   30, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.8234938236440475e+32
+ M=   30, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.1857722506418439e+32
+ M=   30, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7433173361069357e+32
+ M=   30, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.1857722506418439e+32
+ M=   30, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7433173361069357e+32
+ M=   30, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.1857722506418439e+32
+ M=   30, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7433173361069357e+32
+ M=   30, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.1857722506418439e+32
+ M=   30, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7433173361069357e+32
+ M=   40, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.3325713266473722e+32
+ M=   40, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7863314650783025e+32
+ M=   40, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.3325713266473722e+32
+ M=   40, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7863314650783025e+32
+ M=   40, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.3325713266473722e+32
+ M=   40, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7863314650783025e+32
+ M=   40, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.3325713266473722e+32
+ M=   40, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7863314650783025e+32
+ M=   40, N=   30, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.8090207004202292e+32
+ M=   40, N=   30, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.8090207004202292e+32
+ M=   40, N=   30, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.8090207004202292e+32
+ M=   40, N=   30, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.8090207004202292e+32
+ M=   40, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.0696063355758647e+32
+ M=   40, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.9202656880841518e+32
+ M=   40, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.0696063355758647e+32
+ M=   40, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.9202656880841518e+32
+ M=   40, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.0696063355758647e+32
+ M=   40, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.9202656880841518e+32
+ M=   40, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.0696063355758647e+32
+ M=   40, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.9202656880841518e+32
+ M=   40, N=   40, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.5649169666834882e+32
+ M=   40, N=   40, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.5770026599320910e+32
+ M=   40, N=   40, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.5649169666834882e+32
+ M=   40, N=   40, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.5770026599320910e+32
+ M=   40, N=   40, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.5649169666834882e+32
+ M=   40, N=   40, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.5770026599320910e+32
+ M=   40, N=   40, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.5649169666834882e+32
+ M=   40, N=   40, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.5770026599320910e+32
+ M=   40, N=   40, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.6490481151950631e+32
+ M=   40, N=   40, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.6490481151950631e+32
+ M=   40, N=   40, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.6490481151950631e+32
+ M=   40, N=   40, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.6490481151950631e+32
+ M=   40, N=   40, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.4873995277999551e+32
+ M=   40, N=   40, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.6116883226680021e+32
+ M=   40, N=   40, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.4873995277999551e+32
+ M=   40, N=   40, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.6116883226680021e+32
+ M=   40, N=   40, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.4873995277999551e+32
+ M=   40, N=   40, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.6116883226680021e+32
+ M=   40, N=   40, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.4873995277999551e+32
+ M=   40, N=   40, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.6116883226680021e+32
+ ZBD drivers:    140 out of  14340 tests failed to pass the threshold
+
+
+ SVD:  NB =   3, NBMIN =   2, NX =   5, NRHS =   2
+
+ All tests for CBD routines passed the threshold (   4085 tests run)
+ SVD -- Complex Singular Value Decomposition Driver 
+ Matrix types (see Cdrvbd for details):
+
+ 1 = Zero matrix
+ 2 = Identity matrix
+ 3 = Evenly spaced singular values near 1
+ 4 = Evenly spaced singular values near underflow
+ 5 = Evenly spaced singular values near overflow
+
+ Tests performed: ( A is dense, U and V are unitary,
+                    S is an array, and Upartial, VTpartial, and
+                    Spartial are partially computed U, VT and S),
+
+ Tests performed with Test Threshold = +5.0000000000000000e+01
+ Cgesvd: 
+ 1 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+ 2 = | I - U**T U | / ( M ulp ) 
+ 3 = | I - VT VT**T | / ( N ulp ) 
+ 4 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ 5 = | U - Upartial | / ( M ulp )
+ 6 = | VT - VTpartial | / ( N ulp )
+ 7 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesdd: 
+ 8 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+ 9 = | I - U**T U | / ( M ulp ) 
+10 = | I - VT VT**T | / ( N ulp ) 
+11 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+12 = | U - Upartial | / ( M ulp )
+13 = | VT - VTpartial | / ( N ulp )
+14 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesvj: 
+
+15 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+16 = | I - U**T U | / ( M ulp ) 
+17 = | I - VT VT**T | / ( N ulp ) 
+18 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ ZGESJV: 
+
+19 = | A - U diag(S) VT | / ( |A| max(M,N) ulp )
+20 = | I - U**T U | / ( M ulp ) 
+21 = | I - VT VT**T | / ( N ulp ) 
+22 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ Cgesvdx(V,V,A): 
+23 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+24 = | I - U**T U | / ( M ulp ) 
+25 = | I - VT VT**T | / ( N ulp ) 
+26 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+27 = | U - Upartial | / ( M ulp )
+28 = | VT - VTpartial | / ( N ulp )
+29 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesvdx(V,V,I): 
+30 = | U**T A VT**T - diag(S) | / ( |A| max(M,N) ulp )
+31 = | I - U**T U | / ( M ulp ) 
+32 = | I - VT VT**T | / ( N ulp ) 
+ Cgesvdx(V,V,V) 
+33 = | U**T A VT**T - diag(S) | / ( |A| max(M,N) ulp )
+34 = | I - U**T U | / ( M ulp ) 
+35 = | I - VT VT**T | / ( N ulp )  Cgesvdq(H,N,N,A,A
+36 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+37 = | I - U**T U | / ( M ulp ) 
+38 = | I - VT VT**T | / ( N ulp ) 
+39 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+
+
+ M=    3, N=    3, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+8.8434025221064078e+32
+ M=    3, N=    3, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.6052901403765163e+32
+ M=    3, N=    3, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+8.8434025221064078e+32
+ M=    3, N=    3, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.6052901403765163e+32
+ M=    3, N=    3, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+8.8434025221064078e+32
+ M=    3, N=    3, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.6052901403765163e+32
+ M=    3, N=    3, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+8.8434025221064078e+32
+ M=    3, N=    3, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.6052901403765163e+32
+ M=    3, N=    3, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.3073319522663509e+32
+ M=    3, N=    3, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.3073319522663509e+32
+ M=    3, N=    3, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.3073319522663509e+32
+ M=    3, N=    3, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.3073319522663509e+32
+ M=    3, N=    3, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+9.8821125084921595e+32
+ M=    3, N=    3, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.9519395958507139e+32
+ M=    3, N=    3, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+9.8821125084921595e+32
+ M=    3, N=    3, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.9519395958507139e+32
+ M=    3, N=    3, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+9.8821125084921595e+32
+ M=    3, N=    3, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.9519395958507139e+32
+ M=    3, N=    3, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+9.8821125084921595e+32
+ M=    3, N=    3, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.9519395958507139e+32
+ M=   10, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+7.6273619896121205e+32
+ M=   10, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.9355316103304754e+32
+ M=   10, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+7.6273619896121205e+32
+ M=   10, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.9355316103304754e+32
+ M=   10, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+7.6273619896121205e+32
+ M=   10, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.9355316103304754e+32
+ M=   10, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+7.6273619896121205e+32
+ M=   10, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.9355316103304754e+32
+ M=   10, N=   10, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.8150325423906380e+32
+ M=   10, N=   10, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.8150325423906380e+32
+ M=   10, N=   10, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.8150325423906380e+32
+ M=   10, N=   10, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.8150325423906380e+32
+ M=   10, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+6.2729068062253404e+32
+ M=   10, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+3.3110942901946564e+32
+ M=   10, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+6.2729068062253404e+32
+ M=   10, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+3.3110942901946564e+32
+ M=   10, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+6.2729068062253404e+32
+ M=   10, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+3.3110942901946564e+32
+ M=   10, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+6.2729068062253404e+32
+ M=   10, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+3.3110942901946564e+32
+ M=   16, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.4775492082996882e+32
+ M=   16, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.3086467450992993e+32
+ M=   16, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.4775492082996882e+32
+ M=   16, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.3086467450992993e+32
+ M=   16, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.4775492082996882e+32
+ M=   16, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.3086467450992993e+32
+ M=   16, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.4775492082996882e+32
+ M=   16, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.3086467450992993e+32
+ M=   16, N=   10, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.0758945858965153e+32
+ M=   16, N=   10, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.0758945858965153e+32
+ M=   16, N=   10, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.0758945858965153e+32
+ M=   16, N=   10, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.0758945858965153e+32
+ M=   16, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.4009375891134361e+32
+ M=   16, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4751020564444344e+32
+ M=   16, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.4009375891134361e+32
+ M=   16, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4751020564444344e+32
+ M=   16, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.4009375891134361e+32
+ M=   16, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4751020564444344e+32
+ M=   16, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.4009375891134361e+32
+ M=   16, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4751020564444344e+32
+ M=   16, N=   16, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+5.6327680727326365e+32
+ M=   16, N=   16, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.5985179739693500e+32
+ M=   16, N=   16, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+5.6327680727326365e+32
+ M=   16, N=   16, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.5985179739693500e+32
+ M=   16, N=   16, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+5.6327680727326365e+32
+ M=   16, N=   16, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.5985179739693500e+32
+ M=   16, N=   16, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+5.6327680727326365e+32
+ M=   16, N=   16, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.5985179739693500e+32
+ M=   16, N=   16, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4111415850457967e+32
+ M=   16, N=   16, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4111415850457967e+32
+ M=   16, N=   16, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4111415850457967e+32
+ M=   16, N=   16, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4111415850457967e+32
+ M=   16, N=   16, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+5.2579914056184986e+32
+ M=   16, N=   16, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.1180186912018965e+32
+ M=   16, N=   16, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+5.2579914056184986e+32
+ M=   16, N=   16, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.1180186912018965e+32
+ M=   16, N=   16, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+5.2579914056184986e+32
+ M=   16, N=   16, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.1180186912018965e+32
+ M=   16, N=   16, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+5.2579914056184986e+32
+ M=   16, N=   16, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.1180186912018965e+32
+ M=   30, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.2852009415349203e+32
+ M=   30, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7735228555744911e+32
+ M=   30, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.2852009415349203e+32
+ M=   30, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7735228555744911e+32
+ M=   30, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.2852009415349203e+32
+ M=   30, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7735228555744911e+32
+ M=   30, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.2852009415349203e+32
+ M=   30, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7735228555744911e+32
+ M=   30, N=   30, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.0381725943778954e+32
+ M=   30, N=   30, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.0381725943778954e+32
+ M=   30, N=   30, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.0381725943778954e+32
+ M=   30, N=   30, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.0381725943778954e+32
+ M=   30, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.2331974550639820e+32
+ M=   30, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.9360496029143700e+32
+ M=   30, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.2331974550639820e+32
+ M=   30, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.9360496029143700e+32
+ M=   30, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.2331974550639820e+32
+ M=   30, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.9360496029143700e+32
+ M=   30, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.2331974550639820e+32
+ M=   30, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.9360496029143700e+32
+ M=   40, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.0616959503025337e+32
+ M=   40, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7899902485428615e+32
+ M=   40, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.0616959503025337e+32
+ M=   40, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7899902485428615e+32
+ M=   40, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.0616959503025337e+32
+ M=   40, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7899902485428615e+32
+ M=   40, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.0616959503025337e+32
+ M=   40, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7899902485428615e+32
+ M=   40, N=   30, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7909210339557131e+32
+ M=   40, N=   30, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7909210339557131e+32
+ M=   40, N=   30, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7909210339557131e+32
+ M=   40, N=   30, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7909210339557131e+32
+ M=   40, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.0999992235571607e+32
+ M=   40, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7801997842034039e+32
+ M=   40, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.0999992235571607e+32
+ M=   40, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7801997842034039e+32
+ M=   40, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.0999992235571607e+32
+ M=   40, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7801997842034039e+32
+ M=   40, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.0999992235571607e+32
+ M=   40, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7801997842034039e+32
+ M=   40, N=   40, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.5879705523861256e+32
+ M=   40, N=   40, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.6829706581674701e+32
+ M=   40, N=   40, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.5879705523861256e+32
+ M=   40, N=   40, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.6829706581674701e+32
+ M=   40, N=   40, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.5879705523861256e+32
+ M=   40, N=   40, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.6829706581674701e+32
+ M=   40, N=   40, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.5879705523861256e+32
+ M=   40, N=   40, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.6829706581674701e+32
+ M=   40, N=   40, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7410962349863836e+32
+ M=   40, N=   40, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7410962349863836e+32
+ M=   40, N=   40, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7410962349863836e+32
+ M=   40, N=   40, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7410962349863836e+32
+ M=   40, N=   40, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.6060043101197786e+32
+ M=   40, N=   40, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7975526536990529e+32
+ M=   40, N=   40, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.6060043101197786e+32
+ M=   40, N=   40, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7975526536990529e+32
+ M=   40, N=   40, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.6060043101197786e+32
+ M=   40, N=   40, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7975526536990529e+32
+ M=   40, N=   40, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.6060043101197786e+32
+ M=   40, N=   40, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7975526536990529e+32
+ ZBD drivers:    140 out of  14340 tests failed to pass the threshold
+
+
+ SVD:  NB =   3, NBMIN =   2, NX =   9, NRHS =   2
+
+ All tests for CBD routines passed the threshold (   4085 tests run)
+ SVD -- Complex Singular Value Decomposition Driver 
+ Matrix types (see Cdrvbd for details):
+
+ 1 = Zero matrix
+ 2 = Identity matrix
+ 3 = Evenly spaced singular values near 1
+ 4 = Evenly spaced singular values near underflow
+ 5 = Evenly spaced singular values near overflow
+
+ Tests performed: ( A is dense, U and V are unitary,
+                    S is an array, and Upartial, VTpartial, and
+                    Spartial are partially computed U, VT and S),
+
+ Tests performed with Test Threshold = +5.0000000000000000e+01
+ Cgesvd: 
+ 1 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+ 2 = | I - U**T U | / ( M ulp ) 
+ 3 = | I - VT VT**T | / ( N ulp ) 
+ 4 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ 5 = | U - Upartial | / ( M ulp )
+ 6 = | VT - VTpartial | / ( N ulp )
+ 7 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesdd: 
+ 8 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+ 9 = | I - U**T U | / ( M ulp ) 
+10 = | I - VT VT**T | / ( N ulp ) 
+11 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+12 = | U - Upartial | / ( M ulp )
+13 = | VT - VTpartial | / ( N ulp )
+14 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesvj: 
+
+15 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+16 = | I - U**T U | / ( M ulp ) 
+17 = | I - VT VT**T | / ( N ulp ) 
+18 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ ZGESJV: 
+
+19 = | A - U diag(S) VT | / ( |A| max(M,N) ulp )
+20 = | I - U**T U | / ( M ulp ) 
+21 = | I - VT VT**T | / ( N ulp ) 
+22 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ Cgesvdx(V,V,A): 
+23 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+24 = | I - U**T U | / ( M ulp ) 
+25 = | I - VT VT**T | / ( N ulp ) 
+26 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+27 = | U - Upartial | / ( M ulp )
+28 = | VT - VTpartial | / ( N ulp )
+29 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesvdx(V,V,I): 
+30 = | U**T A VT**T - diag(S) | / ( |A| max(M,N) ulp )
+31 = | I - U**T U | / ( M ulp ) 
+32 = | I - VT VT**T | / ( N ulp ) 
+ Cgesvdx(V,V,V) 
+33 = | U**T A VT**T - diag(S) | / ( |A| max(M,N) ulp )
+34 = | I - U**T U | / ( M ulp ) 
+35 = | I - VT VT**T | / ( N ulp )  Cgesvdq(H,N,N,A,A
+36 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+37 = | I - U**T U | / ( M ulp ) 
+38 = | I - VT VT**T | / ( N ulp ) 
+39 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+
+
+ M=    3, N=    3, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+9.9518499134376079e+32
+ M=    3, N=    3, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.9320966464514970e+32
+ M=    3, N=    3, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+9.9518499134376079e+32
+ M=    3, N=    3, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.9320966464514970e+32
+ M=    3, N=    3, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+9.9518499134376079e+32
+ M=    3, N=    3, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.9320966464514970e+32
+ M=    3, N=    3, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+9.9518499134376079e+32
+ M=    3, N=    3, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.9320966464514970e+32
+ M=    3, N=    3, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7952248892628920e+32
+ M=    3, N=    3, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7952248892628920e+32
+ M=    3, N=    3, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7952248892628920e+32
+ M=    3, N=    3, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7952248892628920e+32
+ M=    3, N=    3, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+8.5702764432548611e+32
+ M=    3, N=    3, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.9889132102488524e+32
+ M=    3, N=    3, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+8.5702764432548611e+32
+ M=    3, N=    3, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.9889132102488524e+32
+ M=    3, N=    3, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+8.5702764432548611e+32
+ M=    3, N=    3, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.9889132102488524e+32
+ M=    3, N=    3, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+8.5702764432548611e+32
+ M=    3, N=    3, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.9889132102488524e+32
+ M=   10, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+6.6820952524283240e+32
+ M=   10, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.2565502296658184e+32
+ M=   10, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+6.6820952524283240e+32
+ M=   10, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.2565502296658184e+32
+ M=   10, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+6.6820952524283240e+32
+ M=   10, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.2565502296658184e+32
+ M=   10, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+6.6820952524283240e+32
+ M=   10, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.2565502296658184e+32
+ M=   10, N=   10, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4417038203315094e+32
+ M=   10, N=   10, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4417038203315094e+32
+ M=   10, N=   10, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4417038203315094e+32
+ M=   10, N=   10, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4417038203315094e+32
+ M=   10, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+7.0388174077247449e+32
+ M=   10, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.8362582283928951e+32
+ M=   10, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+7.0388174077247449e+32
+ M=   10, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.8362582283928951e+32
+ M=   10, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+7.0388174077247449e+32
+ M=   10, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.8362582283928951e+32
+ M=   10, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+7.0388174077247449e+32
+ M=   10, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.8362582283928951e+32
+ M=   16, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.8733043241409783e+32
+ M=   16, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.0186548804943289e+32
+ M=   16, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.8733043241409783e+32
+ M=   16, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.0186548804943289e+32
+ M=   16, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.8733043241409783e+32
+ M=   16, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.0186548804943289e+32
+ M=   16, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.8733043241409783e+32
+ M=   16, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.0186548804943289e+32
+ M=   16, N=   10, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4133211129838940e+32
+ M=   16, N=   10, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4133211129838940e+32
+ M=   16, N=   10, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4133211129838940e+32
+ M=   16, N=   10, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4133211129838940e+32
+ M=   16, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.9060553661221851e+32
+ M=   16, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4074645989703707e+32
+ M=   16, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.9060553661221851e+32
+ M=   16, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4074645989703707e+32
+ M=   16, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.9060553661221851e+32
+ M=   16, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4074645989703707e+32
+ M=   16, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.9060553661221851e+32
+ M=   16, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4074645989703707e+32
+ M=   16, N=   16, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+5.2724661817029382e+32
+ M=   16, N=   16, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.0878593168200356e+32
+ M=   16, N=   16, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+5.2724661817029382e+32
+ M=   16, N=   16, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.0878593168200356e+32
+ M=   16, N=   16, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+5.2724661817029382e+32
+ M=   16, N=   16, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.0878593168200356e+32
+ M=   16, N=   16, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+5.2724661817029382e+32
+ M=   16, N=   16, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.0878593168200356e+32
+ M=   16, N=   16, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.2193288569079869e+32
+ M=   16, N=   16, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.2193288569079869e+32
+ M=   16, N=   16, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.2193288569079869e+32
+ M=   16, N=   16, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.2193288569079869e+32
+ M=   16, N=   16, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+5.7548854381579346e+32
+ M=   16, N=   16, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4989932287011052e+32
+ M=   16, N=   16, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+5.7548854381579346e+32
+ M=   16, N=   16, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4989932287011052e+32
+ M=   16, N=   16, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+5.7548854381579346e+32
+ M=   16, N=   16, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4989932287011052e+32
+ M=   16, N=   16, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+5.7548854381579346e+32
+ M=   16, N=   16, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4989932287011052e+32
+ M=   30, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.1342926036998120e+32
+ M=   30, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.8129636030988259e+32
+ M=   30, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.1342926036998120e+32
+ M=   30, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.8129636030988259e+32
+ M=   30, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.1342926036998120e+32
+ M=   30, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.8129636030988259e+32
+ M=   30, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.1342926036998120e+32
+ M=   30, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.8129636030988259e+32
+ M=   30, N=   30, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.8272089478672486e+32
+ M=   30, N=   30, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.8272089478672486e+32
+ M=   30, N=   30, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.8272089478672486e+32
+ M=   30, N=   30, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.8272089478672486e+32
+ M=   30, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.2179111460586355e+32
+ M=   30, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7995052584133567e+32
+ M=   30, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.2179111460586355e+32
+ M=   30, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7995052584133567e+32
+ M=   30, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.2179111460586355e+32
+ M=   30, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7995052584133567e+32
+ M=   30, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.2179111460586355e+32
+ M=   30, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7995052584133567e+32
+ M=   40, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.1333037975073171e+32
+ M=   40, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.8251600085714856e+32
+ M=   40, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.1333037975073171e+32
+ M=   40, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.8251600085714856e+32
+ M=   40, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.1333037975073171e+32
+ M=   40, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.8251600085714856e+32
+ M=   40, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.1333037975073171e+32
+ M=   40, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.8251600085714856e+32
+ M=   40, N=   30, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.9371212859930294e+32
+ M=   40, N=   30, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.9371212859930294e+32
+ M=   40, N=   30, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.9371212859930294e+32
+ M=   40, N=   30, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.9371212859930294e+32
+ M=   40, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.3498445502409284e+32
+ M=   40, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.8604655213738372e+32
+ M=   40, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.3498445502409284e+32
+ M=   40, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.8604655213738372e+32
+ M=   40, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.3498445502409284e+32
+ M=   40, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.8604655213738372e+32
+ M=   40, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.3498445502409284e+32
+ M=   40, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.8604655213738372e+32
+ M=   40, N=   40, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.6766111927035559e+32
+ M=   40, N=   40, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7008429190282344e+32
+ M=   40, N=   40, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.6766111927035559e+32
+ M=   40, N=   40, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7008429190282344e+32
+ M=   40, N=   40, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.6766111927035559e+32
+ M=   40, N=   40, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7008429190282344e+32
+ M=   40, N=   40, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.6766111927035559e+32
+ M=   40, N=   40, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7008429190282344e+32
+ M=   40, N=   40, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7259957703184971e+32
+ M=   40, N=   40, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7259957703184971e+32
+ M=   40, N=   40, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7259957703184971e+32
+ M=   40, N=   40, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7259957703184971e+32
+ M=   40, N=   40, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.6643974826996216e+32
+ M=   40, N=   40, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7442458350905556e+32
+ M=   40, N=   40, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.6643974826996216e+32
+ M=   40, N=   40, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7442458350905556e+32
+ M=   40, N=   40, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.6643974826996216e+32
+ M=   40, N=   40, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7442458350905556e+32
+ M=   40, N=   40, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.6643974826996216e+32
+ M=   40, N=   40, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7442458350905556e+32
+ ZBD drivers:    140 out of  14340 tests failed to pass the threshold
+
+
+ SVD:  NB =  20, NBMIN =   2, NX =   1, NRHS =   2
+
+ All tests for CBD routines passed the threshold (   4085 tests run)
+ SVD -- Complex Singular Value Decomposition Driver 
+ Matrix types (see Cdrvbd for details):
+
+ 1 = Zero matrix
+ 2 = Identity matrix
+ 3 = Evenly spaced singular values near 1
+ 4 = Evenly spaced singular values near underflow
+ 5 = Evenly spaced singular values near overflow
+
+ Tests performed: ( A is dense, U and V are unitary,
+                    S is an array, and Upartial, VTpartial, and
+                    Spartial are partially computed U, VT and S),
+
+ Tests performed with Test Threshold = +5.0000000000000000e+01
+ Cgesvd: 
+ 1 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+ 2 = | I - U**T U | / ( M ulp ) 
+ 3 = | I - VT VT**T | / ( N ulp ) 
+ 4 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ 5 = | U - Upartial | / ( M ulp )
+ 6 = | VT - VTpartial | / ( N ulp )
+ 7 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesdd: 
+ 8 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+ 9 = | I - U**T U | / ( M ulp ) 
+10 = | I - VT VT**T | / ( N ulp ) 
+11 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+12 = | U - Upartial | / ( M ulp )
+13 = | VT - VTpartial | / ( N ulp )
+14 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesvj: 
+
+15 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+16 = | I - U**T U | / ( M ulp ) 
+17 = | I - VT VT**T | / ( N ulp ) 
+18 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ ZGESJV: 
+
+19 = | A - U diag(S) VT | / ( |A| max(M,N) ulp )
+20 = | I - U**T U | / ( M ulp ) 
+21 = | I - VT VT**T | / ( N ulp ) 
+22 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+ Cgesvdx(V,V,A): 
+23 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+24 = | I - U**T U | / ( M ulp ) 
+25 = | I - VT VT**T | / ( N ulp ) 
+26 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+27 = | U - Upartial | / ( M ulp )
+28 = | VT - VTpartial | / ( N ulp )
+29 = | S - Spartial | / ( min(M,N) ulp |S| )
+ Cgesvdx(V,V,I): 
+30 = | U**T A VT**T - diag(S) | / ( |A| max(M,N) ulp )
+31 = | I - U**T U | / ( M ulp ) 
+32 = | I - VT VT**T | / ( N ulp ) 
+ Cgesvdx(V,V,V) 
+33 = | U**T A VT**T - diag(S) | / ( |A| max(M,N) ulp )
+34 = | I - U**T U | / ( M ulp ) 
+35 = | I - VT VT**T | / ( N ulp )  Cgesvdq(H,N,N,A,A
+36 = | A - U diag(S) VT | / ( |A| max(M,N) ulp ) 
+37 = | I - U**T U | / ( M ulp ) 
+38 = | I - VT VT**T | / ( N ulp ) 
+39 = 0 if S contains min(M,N) nonnegative values in decreasing order, else 1/ulp
+
+
+ M=    3, N=    3, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+8.5442644766422873e+32
+ M=    3, N=    3, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.2929091745365206e+32
+ M=    3, N=    3, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+8.5442644766422873e+32
+ M=    3, N=    3, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.2929091745365206e+32
+ M=    3, N=    3, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+8.5442644766422873e+32
+ M=    3, N=    3, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.2929091745365206e+32
+ M=    3, N=    3, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+8.5442644766422873e+32
+ M=    3, N=    3, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.2929091745365206e+32
+ M=    3, N=    3, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.1718058535442761e+32
+ M=    3, N=    3, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.1718058535442761e+32
+ M=    3, N=    3, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.1718058535442761e+32
+ M=    3, N=    3, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.1718058535442761e+32
+ M=    3, N=    3, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+9.9475600801232912e+32
+ M=    3, N=    3, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+3.6423015775632952e+32
+ M=    3, N=    3, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+9.9475600801232912e+32
+ M=    3, N=    3, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+3.6423015775632952e+32
+ M=    3, N=    3, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+9.9475600801232912e+32
+ M=    3, N=    3, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+3.6423015775632952e+32
+ M=    3, N=    3, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+9.9475600801232912e+32
+ M=    3, N=    3, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+3.6423015775632952e+32
+ M=   10, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+7.1621587018598675e+32
+ M=   10, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4648448206586856e+32
+ M=   10, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+7.1621587018598675e+32
+ M=   10, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4648448206586856e+32
+ M=   10, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+7.1621587018598675e+32
+ M=   10, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4648448206586856e+32
+ M=   10, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+7.1621587018598675e+32
+ M=   10, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4648448206586856e+32
+ M=   10, N=   10, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4075272186494432e+32
+ M=   10, N=   10, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4075272186494432e+32
+ M=   10, N=   10, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4075272186494432e+32
+ M=   10, N=   10, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4075272186494432e+32
+ M=   10, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+7.3240236546948426e+32
+ M=   10, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.1803319023112917e+32
+ M=   10, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+7.3240236546948426e+32
+ M=   10, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.1803319023112917e+32
+ M=   10, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+7.3240236546948426e+32
+ M=   10, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.1803319023112917e+32
+ M=   10, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+7.3240236546948426e+32
+ M=   10, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.1803319023112917e+32
+ M=   16, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.4242240271092258e+32
+ M=   16, N=   10, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+3.0774387449730074e+32
+ M=   16, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.4242240271092258e+32
+ M=   16, N=   10, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+3.0774387449730074e+32
+ M=   16, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.4242240271092258e+32
+ M=   16, N=   10, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+3.0774387449730074e+32
+ M=   16, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.4242240271092258e+32
+ M=   16, N=   10, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+3.0774387449730074e+32
+ M=   16, N=   10, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.0848601124323607e+32
+ M=   16, N=   10, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.0848601124323607e+32
+ M=   16, N=   10, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.0848601124323607e+32
+ M=   16, N=   10, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.0848601124323607e+32
+ M=   16, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.7387447350111227e+32
+ M=   16, N=   10, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4450902661078846e+32
+ M=   16, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.7387447350111227e+32
+ M=   16, N=   10, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4450902661078846e+32
+ M=   16, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.7387447350111227e+32
+ M=   16, N=   10, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4450902661078846e+32
+ M=   16, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.7387447350111227e+32
+ M=   16, N=   10, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4450902661078846e+32
+ M=   16, N=   16, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+5.6553556063235601e+32
+ M=   16, N=   16, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.3251603515722132e+32
+ M=   16, N=   16, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+5.6553556063235601e+32
+ M=   16, N=   16, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.3251603515722132e+32
+ M=   16, N=   16, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+5.6553556063235601e+32
+ M=   16, N=   16, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.3251603515722132e+32
+ M=   16, N=   16, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+5.6553556063235601e+32
+ M=   16, N=   16, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.3251603515722132e+32
+ M=   16, N=   16, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.4080940302657593e+32
+ M=   16, N=   16, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.4080940302657593e+32
+ M=   16, N=   16, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.4080940302657593e+32
+ M=   16, N=   16, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.4080940302657593e+32
+ M=   16, N=   16, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+5.5759220892840529e+32
+ M=   16, N=   16, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+2.2533626789869670e+32
+ M=   16, N=   16, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+5.5759220892840529e+32
+ M=   16, N=   16, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+2.2533626789869670e+32
+ M=   16, N=   16, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+5.5759220892840529e+32
+ M=   16, N=   16, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+2.2533626789869670e+32
+ M=   16, N=   16, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+5.5759220892840529e+32
+ M=   16, N=   16, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+2.2533626789869670e+32
+ M=   30, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.1963807952731637e+32
+ M=   30, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.9399151605732215e+32
+ M=   30, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.1963807952731637e+32
+ M=   30, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.9399151605732215e+32
+ M=   30, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.1963807952731637e+32
+ M=   30, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.9399151605732215e+32
+ M=   30, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.1963807952731637e+32
+ M=   30, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.9399151605732215e+32
+ M=   30, N=   30, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.8297499446480273e+32
+ M=   30, N=   30, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.8297499446480273e+32
+ M=   30, N=   30, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.8297499446480273e+32
+ M=   30, N=   30, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.8297499446480273e+32
+ M=   30, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+4.3806808405369211e+32
+ M=   30, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.9498367050615058e+32
+ M=   30, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+4.3806808405369211e+32
+ M=   30, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.9498367050615058e+32
+ M=   30, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+4.3806808405369211e+32
+ M=   30, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.9498367050615058e+32
+ M=   30, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+4.3806808405369211e+32
+ M=   30, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.9498367050615058e+32
+ M=   40, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.0685739517457036e+32
+ M=   40, N=   30, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.6878918651413571e+32
+ M=   40, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.0685739517457036e+32
+ M=   40, N=   30, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.6878918651413571e+32
+ M=   40, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.0685739517457036e+32
+ M=   40, N=   30, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.6878918651413571e+32
+ M=   40, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.0685739517457036e+32
+ M=   40, N=   30, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.6878918651413571e+32
+ M=   40, N=   30, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7815850726289672e+32
+ M=   40, N=   30, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7815850726289672e+32
+ M=   40, N=   30, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7815850726289672e+32
+ M=   40, N=   30, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7815850726289672e+32
+ M=   40, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.2484607090280646e+32
+ M=   40, N=   30, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.7920453986014655e+32
+ M=   40, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.2484607090280646e+32
+ M=   40, N=   30, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.7920453986014655e+32
+ M=   40, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.2484607090280646e+32
+ M=   40, N=   30, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.7920453986014655e+32
+ M=   40, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.2484607090280646e+32
+ M=   40, N=   30, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.7920453986014655e+32
+ M=   40, N=   40, type 3, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.8827517951374983e+32
+ M=   40, N=   40, type 3, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.6609735897196172e+32
+ M=   40, N=   40, type 3, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.8827517951374983e+32
+ M=   40, N=   40, type 3, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.6609735897196172e+32
+ M=   40, N=   40, type 3, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.8827517951374983e+32
+ M=   40, N=   40, type 3, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.6609735897196172e+32
+ M=   40, N=   40, type 3, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.8827517951374983e+32
+ M=   40, N=   40, type 3, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.6609735897196172e+32
+ M=   40, N=   40, type 4, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.8259980710488760e+32
+ M=   40, N=   40, type 4, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.8259980710488760e+32
+ M=   40, N=   40, type 4, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.8259980710488760e+32
+ M=   40, N=   40, type 4, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.8259980710488760e+32
+ M=   40, N=   40, type 5, IWS=1, seed=   0,   0,   0,   1, test(16)=+3.6661075570932692e+32
+ M=   40, N=   40, type 5, IWS=1, seed=   0,   0,   0,   1, test(21)=+1.5215622526887918e+32
+ M=   40, N=   40, type 5, IWS=2, seed=   0,   0,   0,   1, test(16)=+3.6661075570932692e+32
+ M=   40, N=   40, type 5, IWS=2, seed=   0,   0,   0,   1, test(21)=+1.5215622526887918e+32
+ M=   40, N=   40, type 5, IWS=3, seed=   0,   0,   0,   1, test(16)=+3.6661075570932692e+32
+ M=   40, N=   40, type 5, IWS=3, seed=   0,   0,   0,   1, test(21)=+1.5215622526887918e+32
+ M=   40, N=   40, type 5, IWS=4, seed=   0,   0,   0,   1, test(16)=+3.6661075570932692e+32
+ M=   40, N=   40, type 5, IWS=4, seed=   0,   0,   0,   1, test(21)=+1.5215622526887918e+32
+ ZBD drivers:    140 out of  14340 tests failed to pass the threshold
+
+
+ End of tests
+ Total time used =       701.00 seconds
+
+698.14user 0.13system 11:40.87elapsed 99%CPU (0avgtext+0avgdata 35020maxresident)k
+0inputs+344outputs (1major+5881minor)pagefaults 0swaps

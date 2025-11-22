@@ -1,0 +1,14 @@
+ .. test output of Rggbal .. 
+ value of largest test error            = 5.0000000000000000e-07
+ example number where info is not zero  =    0
+ example number where ILO or IHI wrong  =    0
+ example number having largest error    =    8
+ number of examples where info is not 0 =    0
+ total number of examples tested        =    8
+
+
+ End of tests
+ Total time used =         0.00 seconds
+
+0.01user 0.00system 0:00.02elapsed 88%CPU (0avgtext+0avgdata 37152maxresident)k
+0inputs+8outputs (1major+5514minor)pagefaults 0swaps

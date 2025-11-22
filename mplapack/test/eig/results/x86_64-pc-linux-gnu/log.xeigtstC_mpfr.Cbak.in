@@ -1,0 +1,13 @@
+ .. test output of Cgebak .. 
+ value of largest test error             = +2.1354865607971282e+138
+ example number where info is not zero   =    0
+ example number having largest error     =    4
+ number of examples where info is not 0  =    0
+ total number of examples tested         =    7
+
+
+ End of tests
+ Total time used =         0.00 seconds
+
+0.11user 0.03system 0:00.14elapsed 100%CPU (0avgtext+0avgdata 148392maxresident)k
+0inputs+8outputs (0major+35253minor)pagefaults 0swaps

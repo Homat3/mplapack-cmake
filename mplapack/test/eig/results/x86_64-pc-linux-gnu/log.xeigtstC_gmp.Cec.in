@@ -1,0 +1,19 @@
+ Tests of the Nonsymmetric eigenproblem condition estimation routines
+ Ctrsyl, Ctrexc, Ctrsna, Ctrsen
+
+ Relative machine precision (EPS) = +1.4916681462400413e-154
+ Safe minimum (SFMIN)             = +1.7019382623481672e-1388255822130839283
+
+ Routines pass computational tests if test ratio is less than+2.0000000000000000e+01
+
+
+ CEC routines passed the tests of the error exits ( 33 tests done)
+
+ All tests for CEC routines passed the threshold (   5966 tests run)
+
+
+ End of tests
+ Total time used =         2.00 seconds
+
+1.55user 0.05system 0:01.62elapsed 99%CPU (0avgtext+0avgdata 161236maxresident)k
+0inputs+8outputs (0major+37966minor)pagefaults 0swaps

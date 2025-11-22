@@ -1,0 +1,40 @@
+About Example files          NAKATA, Maho 2009/9/24
+
+This directory contains some examples.
+
+You must manually adjust compiler name, installation directory of mplapack.
+CXX...compiler name.
+MPLAPACKDIR...where you installed MPLAPACK
+          ./configure --prefix=/work/MPLAPACK in this case
+LIBFLAGS...where you installed mplapack. in this case /work/MPLAPACK/lib
+GMPLIBS...complete flag to link against GMP version of mpblas, mplapack
+and gmp libs.
+QDLIBS...complete flag to link against QD version of mpblas, mplapack
+and QD libs.
+DDLIBS...complete flag to link against DD version of mpblas, mplapack
+and QD libs.
+
+mplapack/examples/mplapack contains:
+
+1. Inversion of matrix by dd, qd, and GMP
+inv_mat_qd.cpp
+inv_mat_dd.cpp
+inv_mat_gmp.cpp
+
+2. Inversion of Hilbert matrix by dd, qd, GMP and IEEE754 double.
+hilbert_dd.cpp
+hilbert_qd.cpp
+hilbert_gmp.cpp
+hilbert.cpp (this is just for test blas.h and lapack.h from C compiler)
+
+3. Obtain Eigenvalues and Eigenvectors of a symmetric matrix
+via Rsyev.
+eigenvalue_dd.cpp
+eigenvalue_qd.cpp
+eigenvalue_gmp.cpp
+
+mplapack/examples/mpblas contains:
+1. matrix-matrix operation example via Rgemm (dgemm)
+Rgemm_dd.cpp
+Rgemm_gmp.cpp
+Rgemm_qd.cpp
